@@ -161,6 +161,14 @@
 ml('account', '2806317');
 </script>
 <!-- End MailerLite Universal -->
+<style>
+.lead-hook{font-size:1.12rem;margin:.2rem 0 .9rem}
+.actions-top{margin:0 0 .6rem;justify-content:flex-start}
+.about-model{margin:1rem 0}
+.about-model summary{cursor:pointer;color:var(--ink-soft,#6b6360);font-weight:600}
+#sc-result .next-step{margin:22px 0}
+@media (max-width:600px){.badge{display:none}.page>h1{margin-bottom:.4rem}.actions-top .btn{width:100%}}
+</style>
 </head>
 <body class="cat-adults">
 <div class="page">
@@ -179,16 +187,20 @@ ml('account', '2806317');
     <!-- intro -->
     <section class="card screen" id="sc-intro" aria-labelledby="h-intro">
       <h2 id="h-intro">Ce-ți lipsește, <em>de fapt?</em></h2>
-      <p>Modelul celor 6 nevoi umane a fost dezvoltat de Tony Robbins și Cloé Madanes, din experiența lor de coaching, și e folosit ca instrument de reflecție. Ideea de la care pornește: multe dintre deciziile, reacțiile și blocajele noastre sunt încercări de a împlini o nevoie.</p>
-      <p>Exercițiul următor îți oferă o imagine clară asupra nevoilor tale din prezent. Nu este un test psihologic și nu pune etichete. Tu hotărăști ce înseamnă fiecare punctaj.</p>
+      <p class="lead-hook">Un exercițiu de 5 minute care îți arată ce nevoi îți sunt hrănite acum și care cer atenție.</p>
+      <div class="actions actions-top"><button class="btn primary" type="button" data-go="needs" data-umami-event="tool-start" data-umami-event-tool="harta-6-nevoi" data-umami-event-loc="top">Începe exercițiul →</button></div>
+      <span class="pill-note">Fără cont. Nimic din ce completezi nu se salvează și nu se trimite nicăieri.</span>
       <div class="overview">
         <div class="ov"><b>1</b><span>Afli pe scurt ce înseamnă fiecare nevoie</span></div>
         <div class="ov"><b>2</b><span>Dai fiecăreia un punctaj de la 0 la 10</span></div>
         <div class="ov"><b>3</b><span>Îți vezi harta și notezi ce observi</span></div>
       </div>
       <p>Nu există răspunsuri corecte sau greșite. Gândește-te la ultima lună și alege primul punctaj care îți vine în minte.</p>
-      <span class="pill-note">5 minute. Nimic din ce completezi nu se salvează și nu se trimite nicăieri.</span>
-      <div class="actions"><button class="btn primary" type="button" data-go="needs" data-umami-event="tool-start" data-umami-event-tool="harta-6-nevoi">Începe exercițiul →</button></div>
+      <details class="about-model"><summary>Despre model</summary>
+        <p>Modelul celor 6 nevoi umane a fost dezvoltat de Tony Robbins și Cloé Madanes, din experiența lor de coaching, și e folosit ca instrument de reflecție. Ideea de la care pornește: multe dintre deciziile, reacțiile și blocajele noastre sunt încercări de a împlini o nevoie.</p>
+        <p>Exercițiul îți oferă o imagine clară asupra nevoilor tale din prezent. Nu este un test psihologic și nu pune etichete. Tu hotărăști ce înseamnă fiecare punctaj.</p>
+      </details>
+      <div class="actions"><button class="btn primary" type="button" data-go="needs" data-umami-event="tool-start" data-umami-event-tool="harta-6-nevoi" data-umami-event-loc="bottom">Începe exercițiul →</button></div>
     </section>
 
     <!-- step 1 -->
@@ -223,6 +235,15 @@ ml('account', '2806317');
           <div class="save-row"><button class="btn" type="button" id="saveImg" data-umami-event="tool-save" data-umami-event-tool="harta-6-nevoi">Salvează harta ca imagine</button></div></div>
         <div class="obs" id="obs" aria-live="polite"></div>
       </div>
+      <aside class="next-step" aria-label="Pasul următor">
+        <div class="next-step-eyebrow">Pasul următor</div>
+        <h3 class="next-step-title">Ai văzut harta. <em>Hai să o citim împreună.</em></h3>
+        <p class="next-step-body">În ședințele de coaching lucrez cu această hartă pas cu pas: ce te hrănește, ce te costă și ce pas mic merită testat. Ședința de cunoaștere este gratuită, durează aproximativ 30 de minute și nu presupune nicio obligație.</p>
+        <div class="next-step-actions">
+          <a class="btn primary" href="https://calendly.com/annamaria-brad/sedinta-coaching" target="_blank" rel="noopener" data-umami-event="calendly" data-umami-event-loc="tool-harta-6-nevoi">Programează ședința de cunoaștere (gratuită)</a>
+          <a class="btn" href="/blog/cele-6-nevoi-umane.html">Citește articolul despre cele 6 nevoi →</a>
+        </div>
+      </aside>
       <label class="field-label" for="observe">Ce observi privind harta?</label>
       <textarea id="observe" placeholder="Ce te surprinde? Ce confirmă ce știai deja?"></textarea>
 
@@ -236,15 +257,6 @@ ml('account', '2806317');
         </ul>
       </div>
 
-      <aside class="next-step" aria-label="Pasul următor">
-        <div class="next-step-eyebrow">Pasul următor</div>
-        <h3 class="next-step-title">Ai văzut harta. <em>Hai să o citim împreună.</em></h3>
-        <p class="next-step-body">În ședințele de coaching lucrez cu această hartă pas cu pas: ce te hrănește, ce te costă și ce pas mic merită testat. Ședința de cunoaștere este gratuită, durează aproximativ 30 de minute și nu presupune nicio obligație.</p>
-        <div class="next-step-actions">
-          <a class="btn primary" href="https://calendly.com/annamaria-brad/sedinta-coaching" target="_blank" rel="noopener" data-umami-event="calendly" data-umami-event-loc="tool-harta-6-nevoi">Programează o ședință gratuită</a>
-          <a class="btn" href="/blog/cele-6-nevoi-umane.html">Citește articolul despre cele 6 nevoi →</a>
-        </div>
-      </aside>
       <section class="newsletter" aria-label="Abonare la articole" data-nl-loc="harta-6-nevoi" style="margin-top:22px">
         <p style="margin:0 0 8px;color:var(--ink-soft)">Nu e momentul pentru o ședință? Poți primi pe email articolele noi și câte un exercițiu de reflecție.</p>
         <div class="ml-embedded" data-form="U2mpOr"></div>
