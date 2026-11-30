@@ -1,0 +1,13 @@
+name: Verificare texte
+on: [push, pull_request]
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Regulile prind greșelile vechi
+        run: python3 tools/verifica_text.py test
+      - name: Site-ul nu conține greșeli cunoscute
+        run: python3 tools/verifica_text.py site

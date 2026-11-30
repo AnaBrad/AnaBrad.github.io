@@ -1,0 +1,4 @@
+#!/bin/sh
+# Poarta: nu lasă commitul să treacă dacă un text de pe site repetă o greșeală deja cunoscută.
+python3 "$(git rev-parse --show-toplevel)/tools/verifica_text.py" site || {
+  echo "\nCommit oprit de tools/verifica_text.py. Corectează textul (sau, dacă regula greșește, discută cu Ana)."; exit 1; }
