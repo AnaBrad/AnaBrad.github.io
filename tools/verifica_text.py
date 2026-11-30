@@ -40,6 +40,9 @@ SITE_SKIP = {'en'}  # varianta EN are revizuire separată
 SITE_SKIP_FILES = {'googlef100e5cf52cf2ba6.html'}
 
 def text_from_html(raw):
+    # textele din atribute contează și ele: Google și Facebook afișează meta description / og:*, iar alt/title apar pe pagină
+    attrs = ' '.join(m.group(2) for m in re.finditer(r'(?is)\b(content|alt|title|aria-label)\s*=\s*"([^"]*)"', raw))
+    raw = raw + ' ' + attrs
     raw = re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', ' ', raw)
     raw = re.sub(r'(?is)<!--.*?-->', ' ', raw)
     raw = re.sub(r'(?s)<[^>]+>', ' ', raw)
@@ -109,6 +112,9 @@ def run_test():
     print(f'{"ok " if prins else "EȘEC"} prinde  {fb} (FB fără linkuri)'); ok &= prins
     prins = bool(check('#coaching #Iasi', POST_BLOCK))
     print(f'{"ok " if prins else "EȘEC"} prinde  #Iasi pe postare generală'); ok &= prins
+    meta = '<meta name="description" content="Prima ședință de cunoaștere e gratuită.">'
+    prins = bool(check(text_from_html(meta), BLOCK))
+    print(f'{"ok " if prins else "EȘEC"} prinde  greșeala ascunsă în meta description'); ok &= prins
     print('\nToate regulile funcționează.' if ok else '\nCEL PUȚIN O REGULĂ NU FUNCȚIONEAZĂ.')
     return 0 if ok else 1
 
