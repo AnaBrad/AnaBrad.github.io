@@ -933,8 +933,9 @@
       </div>
 
       <div class="actions">
+        <button class="action primary" id="share" data-umami-event="tool-share" data-umami-event-tool="cercul-de-control-adolescenti">Trimite răspunsurile</button>
+        <button class="action" id="pdf">Salvează PDF</button>
         <button class="action" id="reset">Resetează</button>
-        <button class="action primary" id="pdf">Salvează PDF</button>
       </div>
     </div>
 
@@ -1372,6 +1373,44 @@
       btn.disabled = false;
       btn.textContent = original;
     }
+  });
+
+
+  /* ---------- Trimite răspunsurile (text simplu, fără server) ---------- */
+  function buildShareText() {
+    const dateIso = state.sessionDate || new Date().toISOString().slice(0,10);
+    let dateFmt = dateIso;
+    try { const [y,m,d] = dateIso.split('-').map(Number); dateFmt = new Intl.DateTimeFormat('ro-RO',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d)); } catch(e) {}
+    const lines = [];
+    lines.push('Cercul de control' + (state.clientName ? ' · ' + state.clientName : '') + ' · ' + dateFmt);
+    const zones = [['control','Ce controlez'],['influence','Ce pot influența'],['concern','Ce nu ține de mine (preocupare)']];
+    zones.forEach(([z, title]) => {
+      const list = placed(z).map(it => '• ' + it.text.trim());
+      lines.push('', title.toUpperCase() + ':', ...(list.length ? list : ['–']));
+    });
+    if (state.stepAction.trim()) lines.push('', 'Un pas mic pe care îl pot face azi:', state.stepAction.trim());
+    if (state.releaseNote.trim()) lines.push('', 'Ce mă ajută să renunț la ce nu ține de mine:', state.releaseNote.trim());
+    lines.push('', '—', 'Exercițiu: anamariabrad.ro/instrumente-coaching/cercul-de-control-adolescenti.html');
+    return lines.join('\n');
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove(); return ok;
+    }
+  }
+  document.getElementById('share').addEventListener('click', async () => {
+    if (!placed('control').length && !placed('influence').length && !placed('concern').length && !state.stepAction.trim()) {
+      showToast('Așază cel puțin un lucru în cerc înainte să trimiți.'); return;
+    }
+    const text = buildShareText();
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Cercul de control', text }); revealNextStep(); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    if (await copyText(text)) { showToast('Am copiat răspunsurile. Le poți lipi în Classroom, pe WhatsApp sau într-un email.'); revealNextStep(); }
+    else showToast('Nu am putut copia automat. Selectează textul și copiază-l manual.');
   });
 
   // Init
