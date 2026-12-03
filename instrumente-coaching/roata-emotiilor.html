@@ -1150,6 +1150,7 @@
  ]
 }
 </script>
+<script defer src="../assets/trimite-raspunsuri.js"></script>
 </head>
 <body class="cat-adults">
 <div class="page" id="page">
@@ -1253,7 +1254,8 @@
 
   <div class="actions">
     <button class="btn ghost" id="btn-reset">Resetează</button>
-    <button class="btn primary" id="btn-pdf">Salvează PDF</button>
+    <button class="btn primary" id="btn-share" data-umami-event="tool-share" data-umami-event-tool="roata-emotiilor">Trimite răspunsurile</button>
+    <button class="btn" id="btn-pdf">Salvează PDF</button>
   </div>
 
   <aside class="next-step" id="next-step-cta" hidden aria-label="Pasul următor">
@@ -2236,6 +2238,9 @@ function showToast(msg) {
   clearTimeout(__toastTimer);
   __toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
+</script>
+<script>
+document.getElementById('btn-share').addEventListener('click', () => TrimiteRaspunsuri.send({ title: 'Roata emoțiilor', getText: () => { const d = document.createElement('div'); d.innerHTML = buildPdfReport(); return TrimiteRaspunsuri.textFromNode(d); } }));
 </script>
 </body>
 </html>

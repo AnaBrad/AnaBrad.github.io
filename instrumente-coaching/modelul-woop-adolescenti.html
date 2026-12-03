@@ -704,6 +704,7 @@
  ]
 }
 </script>
+<script defer src="../assets/trimite-raspunsuri.js"></script>
 </head>
 <body class="cat-teens">
 <div class="page">
@@ -995,7 +996,8 @@
     </div>
 
     <div class="result-actions">
-      <button class="cta-primary" id="btn-pdf">Salvează PDF</button>
+      <button class="cta-primary" id="btn-share" data-umami-event="tool-share" data-umami-event-tool="modelul-woop-adolescenti">Trimite răspunsurile</button>
+      <button class="cta-secondary" id="btn-pdf">Salvează PDF</button>
       <button class="cta-secondary" id="btn-new-from-result">Începe un WOOP nou</button>
       <button class="cta-secondary" id="btn-back-to-list">Înapoi la listă</button>
     </div>
@@ -1705,6 +1707,9 @@ function showToast(msg) {
   clearTimeout(__toastTimer);
   __toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
+</script>
+<script>
+document.getElementById('btn-share').addEventListener('click', () => TrimiteRaspunsuri.send({ title: 'WOOP-ul meu', getText: () => TrimiteRaspunsuri.textFromNode(document.querySelector('.result-actions').previousElementSibling) }));
 </script>
 </body>
 </html>

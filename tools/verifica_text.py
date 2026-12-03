@@ -24,6 +24,8 @@ BLOCK = [
      '„prima discuție” → „ședința de cunoaștere”', '19 nov'),
     ('L02-liceu', r'(am\s+predat|am\s+fost\s+profesoar\w*|fost(ă|a)\s+profesoar\w*|ani\s+(la\s+catedr(ă|a)|de\s+predare))[^.!?\n]{0,60}\bliceu',
      'Ana a predat la școala generală, nu la liceu', '23 nov'),
+    ('L08-chemistry', r'\bchemistry\b',
+     '„sesiune de chemistry” → „ședința de cunoaștere” (termen în română)', '3 dec'),
     ('L03-cuvinte', r'\br(ă|a)sp(â|a)nt\w*|\br(ă|a)scruc\w*',
      'Fără „răspântie” / „răscruce” (preferința Anei)', '19 nov'),
 ]
@@ -96,6 +98,7 @@ def run_test():
         ('Am predat 11 ani la liceu.', True),
         ('Ca fostă profesoară de liceu, am văzut...', True),
         ('Ești la o răspântie?', True),
+        ('programează o sesiune de chemistry', True),
         ('Ședința de cunoaștere e gratuită.', False),
         ('Am predat 11 ani limba română la școala generală.', False),
         ('„Și tu ce vrei să faci după liceu?”', False),

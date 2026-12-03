@@ -156,6 +156,7 @@
  ]
 }
 </script>
+<script defer src="../assets/trimite-raspunsuri.js"></script>
 </head>
 <body class="cat-teens">
 <div class="page">
@@ -235,9 +236,10 @@
       <aside class="next-step" aria-label="Pasul următor">
         <div class="next-step-eyebrow">Pasul următor</div>
         <h3 class="next-step-title">Păstrează harta. <em>Revino la ea peste o lună.</em></h3>
-        <p class="next-step-body">Salvează-ți harta ca PDF și compar-o cu una nouă peste câteva săptămâni: nevoile se schimbă odată cu ce trăiești. Dacă vrei să mergi mai departe, valorile personale arată ce contează pentru tine, iar roata vieții arată cum îți merge în fiecare zonă.</p>
+        <p class="next-step-body">Păstrează-ți harta, trimisă sau salvată ca PDF, și compar-o cu una nouă peste câteva săptămâni: nevoile se schimbă odată cu ce trăiești. Dacă vrei să mergi mai departe, valorile personale arată ce contează pentru tine, iar roata vieții arată cum îți merge în fiecare zonă.</p>
         <div class="next-step-actions">
-          <button class="btn primary" type="button" id="savePdf" data-umami-event="tool-save" data-umami-event-tool="harta-6-nevoi-adolescenti" data-umami-event-format="pdf">Salvează PDF</button>
+          <button class="btn primary" type="button" id="shareMap" data-umami-event="tool-share" data-umami-event-tool="harta-6-nevoi-adolescenti">Trimite răspunsurile</button>
+          <button class="btn" type="button" id="savePdf" data-umami-event="tool-save" data-umami-event-tool="harta-6-nevoi-adolescenti" data-umami-event-format="pdf">Salvează PDF</button>
           <a class="btn" href="valori-adolescenti.html">Valorile personale →</a>
           <a class="btn" href="roata-vietii-adolescenti.html">Roata vieții →</a>
         </div>
@@ -357,6 +359,13 @@
   function wrap(g,text,x,y,maxW,lh){const words=text.split(/\s+/);let line="";
     for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,x,y);y+=lh;line=w;}else line=t;}
     if(line){g.fillText(line,x,y);y+=lh;}return y;}
+  $("shareMap").addEventListener("click",()=>TrimiteRaspunsuri.send({title:"Harta celor 6 nevoi",getText:()=>{
+    const L=[new Date().toLocaleDateString("ro-RO",{day:"numeric",month:"long",year:"numeric"}),"","PUNCTAJELE MELE (0–10):"];
+    NEEDS.forEach(x=>L.push("• "+x.n+": "+scores[x.id]));
+    const obs=[...document.querySelectorAll("#obs > div")].map(d=>d.querySelector("b").textContent+": "+d.querySelector("span").textContent);
+    if(obs.length){L.push("","CE ARATĂ HARTA:",...obs.map(o=>"• "+o));}
+    const n=$("observe").value.trim(); if(n){L.push("","CE OBSERV:",n);}
+    return L.join("\n");}}));
   $("savePdf").addEventListener("click",async()=>{
     try{await document.fonts.ready;}catch(e){}
     if(!window.jspdf){alert("PDF-ul nu s-a putut genera. Încearcă din nou peste câteva secunde.");return;}

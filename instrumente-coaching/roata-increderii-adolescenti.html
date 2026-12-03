@@ -864,6 +864,7 @@
  ]
 }
 </script>
+<script defer src="../assets/trimite-raspunsuri.js"></script>
 </head>
 <body class="cat-teens">
 
@@ -953,7 +954,8 @@
 
       <div class="actions">
         <button class="action" id="reset">Resetează</button>
-        <button class="action primary" id="pdf">Salvează PDF</button>
+        <button class="action primary" id="share" data-umami-event="tool-share" data-umami-event-tool="roata-increderii-adolescenti">Trimite răspunsurile</button>
+        <button class="action" id="pdf">Salvează PDF</button>
       </div>
     </div>
 
@@ -1386,6 +1388,7 @@
     return pdfLibsPromise;
   }
 
+  document.getElementById('share').addEventListener('click', () => TrimiteRaspunsuri.send({ title: 'Roata încrederii', getText: () => { const d = document.createElement('div'); d.innerHTML = buildPdfReport(); return TrimiteRaspunsuri.textFromNode(d); } }));
   document.getElementById("pdf").addEventListener('click', async () => {
     const btn = document.getElementById("pdf");
     const original = btn.textContent;

@@ -591,6 +591,7 @@
  ]
 }
 </script>
+<script defer src="../assets/trimite-raspunsuri.js"></script>
 </head>
 <body class="cat-teens">
 
@@ -847,7 +848,8 @@
       <div class="actions">
         <button type="button" class="btn ghost" style="margin-right:auto" onclick="goBack('summary')">← Înapoi</button>
         <button class="btn ghost" id="btn-restart">Începe din nou</button>
-        <button class="btn" id="btn-print">Salvează PDF</button>
+        <button class="btn" id="btn-share" data-umami-event="tool-share" data-umami-event-tool="credinte-limitative-adolescenti">Trimite răspunsurile</button>
+        <button class="btn ghost" id="btn-print">Salvează PDF</button>
       </div>
 
       <aside class="next-step" aria-label="Pasul următor">
@@ -1237,6 +1239,9 @@
     setTimeout(init, 0);
   }
 })();
+</script>
+<script>
+document.getElementById('btn-share').addEventListener('click', () => TrimiteRaspunsuri.send({ title: 'Credințe limitative', getText: () => TrimiteRaspunsuri.textFromNode(document.getElementById('summary-body')) }));
 </script>
 </body>
 </html>
