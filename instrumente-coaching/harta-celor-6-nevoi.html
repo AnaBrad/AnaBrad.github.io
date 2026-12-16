@@ -154,7 +154,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/assets/newsletter.css?v=2">
+<link rel="stylesheet" href="/assets/newsletter.css?v=3">
 <!-- MailerLite Universal -->
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
@@ -168,6 +168,9 @@ ml('account', '2806317');
 .about-model summary{cursor:pointer;color:var(--ink-soft,#6b6360);font-weight:600}
 #sc-result .next-step{margin:22px 0}
 @media (max-width:600px){.badge{display:none}.page>h1{margin-bottom:.4rem}.actions-top .btn{width:100%}}
+#sc-result .harta-email{margin:22px 0}
+.harta-email .ml-field-group[class*="ml-field-harta_"]{display:none !important}
+.harta-email-note{margin:8px 4px 0;font-size:13px;color:var(--ink-mute)}
 </style>
 </head>
 <body class="cat-adults">
@@ -189,7 +192,7 @@ ml('account', '2806317');
       <h2 id="h-intro">Ce-ți lipsește, <em>de fapt?</em></h2>
       <p class="lead-hook">Un exercițiu de 5 minute care îți arată ce nevoi îți sunt hrănite acum și care cer atenție.</p>
       <div class="actions actions-top"><button class="btn primary" type="button" data-go="needs" data-umami-event="tool-start" data-umami-event-tool="harta-6-nevoi" data-umami-event-loc="top">Începe exercițiul →</button></div>
-      <span class="pill-note">Fără cont. Nimic din ce completezi nu se salvează și nu se trimite nicăieri.</span>
+      <span class="pill-note">Fără cont. Nimic din ce completezi nu se salvează și nu se trimite nicăieri, decât dacă îți ceri harta pe email.</span>
       <div class="overview">
         <div class="ov"><b>1</b><span>Afli pe scurt ce înseamnă fiecare nevoie</span></div>
         <div class="ov"><b>2</b><span>Dai fiecăreia un punctaj de la 0 la 10</span></div>
@@ -244,6 +247,10 @@ ml('account', '2806317');
           <a class="btn" href="/blog/cele-6-nevoi-umane.html">Citește articolul despre cele 6 nevoi →</a>
         </div>
       </aside>
+      <section class="harta-email" id="harta-email" aria-label="Harta pe email" data-nl-loc="harta-email">
+        <div class="ml-embedded" data-form="K3ZWqY"></div>
+        <p class="harta-email-note">Folosesc adresa ta doar pentru ce ai bifat. Te poți dezabona oricând, dintr-un click.</p>
+      </section>
       <label class="field-label" for="observe">Ce observi privind harta?</label>
       <textarea id="observe" placeholder="Ce te surprinde? Ce confirmă ce știai deja?"></textarea>
 
@@ -257,10 +264,6 @@ ml('account', '2806317');
         </ul>
       </div>
 
-      <section class="newsletter" aria-label="Abonare la articole" data-nl-loc="harta-6-nevoi" style="margin-top:22px">
-        <p style="margin:0 0 8px;color:var(--ink-soft)">Nu e momentul pentru o ședință? Poți primi pe email articolele noi și câte un exercițiu de reflecție.</p>
-        <div class="ml-embedded" data-form="U2mpOr"></div>
-      </section>
 
 
       <p class="note">Coachingul nu înlocuiește evaluarea medicală sau psihoterapia. Dacă stările de epuizare, anxietate sau tristețe persistă și îți afectează viața de zi cu zi, e important să ceri sprijinul unui specialist în sănătate mintală.</p>
@@ -332,13 +335,35 @@ ml('account', '2806317');
     $("obs").innerHTML=h;
   }
 
+
+  // Harta pe email: punctajele merg în câmpurile ascunse ale formularului MailerLite
+  function listRo(arr){return arr.length<2?arr.join(""):arr.slice(0,-1).join(", ")+" și "+arr[arr.length-1];}
+  function hartaValues(){
+    const vals=NEEDS.map(x=>scores[x.id]),max=Math.max(...vals),min=Math.min(...vals);
+    const top=NEEDS.filter(x=>scores[x.id]===max),low=NEEDS.filter(x=>scores[x.id]===min);
+    const v={harta_siguranta:scores.sig,harta_varietate:scores.var,harta_apreciere:scores.apr,harta_conexiune:scores.con,harta_crestere:scores.cre,harta_contributie:scores.cnt,
+      harta_nevoie_sus:listRo(top.map(x=>x.n.toLowerCase())),harta_nevoie_jos:listRo(low.map(x=>x.n.toLowerCase())),harta_nevoie_jos_simplu:listRo(low.map(x=>x.a))};
+    return v;
+  }
+  function fillHarta(){
+    const box=document.getElementById("harta-email"); if(!box)return false;
+    const v=hartaValues(); let n=0;
+    Object.keys(v).forEach(k=>{const el=box.querySelector('input[name="fields['+k+']"]'); if(el){el.value=String(v[k]);n++;}});
+    return n>0;
+  }
+  (function(){
+    const box=document.getElementById("harta-email"); if(!box)return;
+    box.addEventListener("submit",()=>{fillHarta(); if(window.umami)umami.track("harta-email-submit");},true);
+    box.addEventListener("click",e=>{if(e.target.closest('button[type="submit"]'))fillHarta();},true);
+    new MutationObserver(()=>fillHarta()).observe(box,{childList:true,subtree:true});
+  })();
   const SCREENS={intro:0,needs:0,rate:1,result:2};
   function go(name){
     document.querySelectorAll(".screen").forEach(s=>s.hidden=s.id!=="sc-"+name);
     const p=SCREENS[name];
     document.querySelectorAll(".pstep").forEach(el=>{const i=+el.dataset.p;el.classList.toggle("active",name!=="intro"&&i===p);el.classList.toggle("done",name!=="intro"&&i<p);});
     if(name==="rate")draw("hexSmall");
-    if(name==="result"){draw("hexBig");observations();}
+    if(name==="result"){draw("hexBig");observations();fillHarta();}
     const top=document.querySelector(".progress").getBoundingClientRect().top+window.scrollY-12;
     if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
   }
