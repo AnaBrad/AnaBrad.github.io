@@ -126,6 +126,7 @@
   [hidden]{display:none!important}
   @media (prefers-reduced-motion:no-preference){.screen{animation:in .35s ease}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b5ff0883-f97b-4a71-9a06-bca898ee9886"></script>
 <link rel="stylesheet" href="assets/tool-page.css">
 <script type="application/ld+json">
@@ -157,6 +158,10 @@
 <style>
 .lead-hook{font-size:1.12rem;margin:.2rem 0 .9rem}
 .actions-top{margin:0 0 .6rem;justify-content:flex-start}
+.sheet-line{margin:.9rem 0 0;font-size:15px}
+.sheet-line a{color:var(--accent);font-weight:600}
+.keep{margin:22px 0}
+.keep .actions{justify-content:flex-start;margin-top:14px}
 .about-model{margin:1rem 0}
 .about-model h3:not(:first-child){margin-top:20px}
 .about-model p:last-child{margin-bottom:0}
@@ -191,6 +196,7 @@
       <p class="lead-hook">Un exercițiu de 5 minute care îți arată ce funcționează bine în munca ta acum și ce cere atenție.</p>
       <div class="actions actions-top"><button class="btn primary" type="button" data-go="needs" data-umami-event="tool-start" data-umami-event-tool="eu-si-munca-mea" data-umami-event-loc="top">Începe exercițiul →</button></div>
       <span class="pill-note">Fără cont. Nimic din ce completezi nu se salvează și nu se trimite nicăieri.</span>
+      <p class="sheet-line">Preferi pe hârtie? <a href="fise/eu-si-munca-mea-fisa.pdf" download data-umami-event="tool-sheet" data-umami-event-tool="eu-si-munca-mea" data-umami-event-loc="intro">Descarcă fișa de completat (PDF)</a></p>
       <div class="overview">
         <div class="ov"><b>1</b><span>Afli pe scurt ce înseamnă fiecare zonă</span></div>
         <div class="ov"><b>2</b><span>Dai fiecăreia un punctaj și alegi ce contează cel mai mult</span></div>
@@ -250,12 +256,20 @@
       <div class="open-q">
         <h3>Ce rămâne de explorat</h3>
         <p style="margin:0">Harta arată unde ești. Întrebările de mai jos te ajută să te gândești la ce urmează:</p>
-        <ul>
+        <ul id="explore">
           <li><b>Ce fac:</b> ce ai vrea să faci mai mult și ce ai vrea să faci mai puțin?</li>
           <li><b>Cu cine lucrez:</b> alături de cine lucrezi cel mai bine și ce conversație tot amâni?</li>
           <li><b>Cum îmi privesc munca:</b> pentru cine contează ce faci tu?</li>
           <li>Dacă peste șase luni harta ar arăta la fel, cum ți-ar fi?</li>
         </ul>
+      </div>
+
+      <div class="open-q keep">
+        <h3>Păstrează-ți rezultatul</h3>
+        <p style="margin:0">Raportul cuprinde harta, observațiile, întrebarea ta și răspunsul scris mai sus. Se creează pe dispozitivul tău și nu se trimite nicăieri.</p>
+        <div class="actions"><button class="btn primary" type="button" id="savePdf" data-umami-event="tool-save" data-umami-event-tool="eu-si-munca-mea" data-umami-event-format="pdf">Descarcă raportul PDF</button>
+          <a class="btn" href="fise/eu-si-munca-mea-fisa.pdf" download data-umami-event="tool-sheet" data-umami-event-tool="eu-si-munca-mea" data-umami-event-loc="result">Fișa de completat (PDF)</a></div>
+        <p class="note" id="pdfMsg" role="status" hidden></p>
       </div>
 
       <aside class="next-step" aria-label="Pasul următor">
@@ -390,6 +404,59 @@
     g.textAlign="right";g.fillText("anamariabrad.ro",W-80,1266);
     c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="eu-si-munca-mea.png";document.body.appendChild(a);a.click();
       setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);},"image/png");
+  });
+  // PDF report: A4 pages drawn on a canvas (keeps Romanian diacritics), placed in jsPDF.
+  $("savePdf").addEventListener("click",async()=>{
+    const msg=$("pdfMsg");msg.hidden=true;
+    const fail=()=>{msg.textContent="Raportul nu s-a putut crea. Încearcă din nou peste câteva secunde.";msg.hidden=false;};
+    if(!window.jspdf){fail();return;}
+    try{
+      const SANS="'Instrument Sans', Arial, sans-serif",SERIF="Fraunces, Georgia, serif";
+      try{await Promise.all(["400 24px 'Instrument Sans'","600 24px 'Instrument Sans'","400 24px Fraunces"].map(x=>document.fonts.load(x,"aăâîșț")));await document.fonts.ready;}catch(e){}
+      const W=1240,H=1754,M=110,BOT=H-150,K=1.5,pages=[];let g,y;
+      const page=()=>{const c=document.createElement("canvas");c.width=W*K;c.height=H*K;g=c.getContext("2d");g.scale(K,K);
+        g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#7A4E63";g.fillRect(0,0,W,12);pages.push(c);y=110;};
+      const need=h=>{if(y+h>BOT)page();};
+      const lines=(t,w)=>{const out=[];String(t).split("\n").forEach(par=>{let l="";
+          par.split(/\s+/).forEach(word=>{while(g.measureText(word).width>w){let n=word.length;while(n>1&&g.measureText(word.slice(0,n)).width>w)n--;if(l){out.push(l);l="";}out.push(word.slice(0,n));word=word.slice(n);}
+            const q=l?l+" "+word:word;if(g.measureText(q).width>w&&l){out.push(l);l=word;}else l=q;});out.push(l);});return out;};
+      const text=(t,font,col,lh,x=M,w=W-2*M)=>{g.font=font;for(const l of lines(t,w)){need(lh);g.font=font;g.fillStyle=col;g.textAlign="left";g.fillText(l,x,y+lh*.75);y+=lh;}};
+      const label=t=>{need(90);text(t.toUpperCase(),"600 19px "+SANS,"#906128",30);};
+      const heading=t=>{need(130);y+=22;text(t,"400 34px "+SERIF,"#5E3A4C",48);y+=4;};
+      page();
+      text("INSTRUMENT DE COACHING","600 20px "+SANS,"#906128",34);
+      text("Eu și munca mea","400 60px "+SERIF,"#2E2A28",80);
+      text(new Date().toLocaleDateString("ro-RO",{day:"numeric",month:"long",year:"numeric"}),"400 24px "+SANS,"#6E645D",36);
+      const cx=W/2,cy=y+290,R2=215,Q=(i,rr)=>[cx+rr*Math.sin(i*Math.PI/3),cy-rr*Math.cos(i*Math.PI/3)];
+      const poly=rr=>{g.beginPath();NEEDS.forEach((x,i)=>{const [a,b]=Q(i,rr(x));i?g.lineTo(a,b):g.moveTo(a,b);});g.closePath();};
+      for(let k=1;k<=10;k++){poly(()=>R2*k/10);g.strokeStyle=k===10?"#7A4E63":"#ddd0d5";g.lineWidth=k===10?2.2:(k===5?1.5:1);g.stroke();}
+      NEEDS.forEach((_,i)=>{const [a,b]=Q(i,R2);g.beginPath();g.moveTo(cx,cy);g.lineTo(a,b);g.strokeStyle="#ddd0d5";g.lineWidth=1;g.stroke();});
+      poly(x=>R2*scores[x.id]/10);g.fillStyle="rgba(122,78,99,.22)";g.fill();g.strokeStyle="#7A4E63";g.lineWidth=3;g.lineJoin="round";g.stroke();
+      NEEDS.forEach((x,i)=>{const [a,b]=Q(i,R2*scores[x.id]/10);g.beginPath();g.arc(a,b,8,0,7);g.fillStyle=x.t==="p"?"#7A4E63":"#B07E3F";g.fill();g.lineWidth=2.5;g.strokeStyle="#fff";g.stroke();
+        const [lx,ly]=Q(i,R2+24);g.textAlign=Math.abs(lx-cx)<5?"center":(lx>cx?"left":"right");g.fillStyle=x.t==="p"?"#5E3A4C":"#906128";g.font="400 28px "+SERIF;g.fillText(x.n+" "+scores[x.id],lx,ly+(i===0?-8:(i===3?30:9)));});
+      g.font="400 21px "+SANS;const lg=[["#7A4E63","munca în sine"],["#B07E3F","ce primesc și cu ce rămân"]];
+      let lx=cx-(lg.reduce((n,l)=>n+g.measureText(l[1]).width+26,0)+44)/2;g.textAlign="left";
+      lg.forEach(([col,t])=>{g.beginPath();g.arc(lx+8,cy+306,8,0,7);g.fillStyle=col;g.fill();g.fillStyle="#6E645D";g.fillText(t,lx+26,cy+313);lx+=26+g.measureText(t).width+44;});
+      y=cy+345;
+      heading("Ce arată harta");
+      document.querySelectorAll("#obs > div").forEach(d=>{const t=d.querySelector("span").textContent;g.font="400 25px "+SANS;need(30+36*Math.min(lines(t,W-2*M).length,8));
+        text(d.querySelector("b").textContent.toUpperCase(),"600 19px "+SANS,"#906128",30);text(t.charAt(0).toUpperCase()+t.slice(1),"400 25px "+SANS,"#2E2A28",36);y+=14;});
+      const F=$("focus");need(260);heading(F.querySelector("h3").textContent);text(F.querySelector("p").textContent,"400 25px "+SANS,"#2E2A28",36);y+=14;
+      label("Răspunsul meu");
+      const ans=$("observe").value.trim();
+      if(ans)text(ans,"400 25px "+SANS,"#2E2A28",36);
+      else for(let i=0;i<3;i++){need(52);y+=52;g.strokeStyle="#cdbfc4";g.lineWidth=1.2;g.beginPath();g.moveTo(M,y);g.lineTo(W-M,y);g.stroke();}
+      y+=16;need(330);heading("Ce rămâne de explorat");
+      document.querySelectorAll("#explore li").forEach(li=>{need(40);const y0=y;text(li.textContent.trim(),"400 25px "+SANS,"#2E2A28",36,M+28,W-2*M-28);g.beginPath();g.arc(M+8,y0+19,4.5,0,7);g.fillStyle="#B07E3F";g.fill();y+=8;});
+      y+=20;need(120);text("Exercițiul este un punct de pornire pentru reflecție, nu un test psihologic. Coachingul nu înlocuiește evaluarea medicală sau psihoterapia.","400 20px "+SANS,"#6E645D",30);
+      pages.forEach((c,i)=>{const q=c.getContext("2d");q.strokeStyle="#C89A5B";q.lineWidth=1.5;q.beginPath();q.moveTo(M,H-100);q.lineTo(W-M,H-100);q.stroke();
+        q.font="400 20px "+SANS;q.fillStyle="#6E645D";q.textAlign="left";q.fillText("Ana-Maria Brad · Coach certificat RCI · anamariabrad.ro",M,H-62);q.textAlign="right";q.fillText((i+1)+" / "+pages.length,W-M,H-62);});
+      const pdf=new window.jspdf.jsPDF("p","mm","a4");
+      pdf.setProperties({title:"Eu și munca mea",author:"Ana-Maria Brad"});
+      pages.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);});
+      const d=new Date(),z=n=>String(n).padStart(2,"0");
+      pdf.save(`eu-si-munca-mea-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.pdf`);
+    }catch(e){fail();}
   });
 })();
 </script>
