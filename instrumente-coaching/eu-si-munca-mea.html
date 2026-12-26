@@ -171,6 +171,7 @@ ml('account', '2806317');
 .keep .actions{justify-content:flex-start;margin-top:14px}
 #sc-result .harta-email{margin:22px 0}
 .harta-email .ml-field-group[class*="ml-field-munca_"]{display:none !important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .harta-email-note{margin:8px 4px 0;font-size:13px;color:var(--ink-mute)}
 .about-model{margin:1rem 0}
 .about-model h3:not(:first-child){margin-top:20px}
@@ -284,6 +285,7 @@ ml('account', '2806317');
 
       <section class="harta-email" id="harta-email" aria-label="Harta pe email" data-nl-loc="munca-email">
         <div class="ml-embedded" data-form="drWkqL"></div>
+        <div class="hp" aria-hidden="true"><label>Lasă gol<input type="text" id="hpSite" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="harta-email-note">Folosesc adresa ta doar pentru ce ai bifat. Te poți dezabona oricând, dintr-un click.</p>
       </section>
 
@@ -388,8 +390,11 @@ ml('account', '2806317');
   function fillMail(){const box=$("harta-email"),v=mailValues();let n=0;
     Object.keys(v).forEach(k=>{const el=box.querySelector('input[name="fields['+k+']"]');if(el){el.value=String(v[k]);n++;}});return n>0;}
   (function(){const box=$("harta-email");
-    box.addEventListener("submit",()=>{fillMail();if(window.umami)umami.track("munca-email-submit");},true);
-    box.addEventListener("click",e=>{if(e.target.closest('button[type="submit"]'))fillMail();},true);
+    // Filtru invizibil pentru roboți: câmp-capcană completat sau trimitere fără nicio acțiune reală a omului.
+    let human=false;["pointerdown","keydown","touchstart"].forEach(t=>document.addEventListener(t,e=>{if(e.isTrusted)human=true;},{capture:true,passive:true}));
+    const bot=e=>{if($("hpSite").value||!human){e.preventDefault();e.stopImmediatePropagation();return true;}return false;};
+    box.addEventListener("submit",e=>{if(bot(e))return;fillMail();if(window.umami)umami.track("munca-email-submit");},true);
+    box.addEventListener("click",e=>{if(e.target.closest('button[type="submit"]')&&!bot(e))fillMail();},true);
     new MutationObserver(()=>fillMail()).observe(box,{childList:true,subtree:true});})();
   const SCREENS={intro:0,needs:0,rate:1,result:2};
   function go(name){
