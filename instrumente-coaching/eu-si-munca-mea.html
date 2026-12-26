@@ -495,5 +495,6 @@ ml('account', '2806317');
 (function(){var seen={};function obs(){document.querySelectorAll('[data-nl-loc]').forEach(function(el){if(!('IntersectionObserver' in window))return;new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){var l=el.getAttribute('data-nl-loc');if(!seen[l]&&window.umami){seen[l]=1;umami.track('newsletter-view',{loc:l});}o.disconnect();}});},{threshold:0.5}).observe(el);});}
 if(document.readyState!=='loading')obs();else document.addEventListener('DOMContentLoaded',obs);})();
 </script>
+<script src="/assets/nu-sunt-robot.js?v=1" defer></script>
 </body>
 </html>
