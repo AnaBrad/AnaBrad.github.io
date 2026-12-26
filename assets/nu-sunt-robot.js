@@ -2,7 +2,7 @@
 (function(){
   var box=document.getElementById("harta-email"); if(!box)return;
   var css=document.createElement("style");
-  css.textContent=".nsr{margin:0 0 18px;font:400 14px/1.5 'Instrument Sans',system-ui,sans-serif;color:#564b52}"+
+  css.textContent=".nsr{clear:both;float:left;width:100%;box-sizing:border-box;margin:0 0 14px;text-align:left;font:400 14px/1.5 'Instrument Sans',system-ui,sans-serif;color:#564b52}"+
     ".nsr label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}"+
     ".nsr input{width:18px;height:18px;margin:0;flex:none;accent-color:#7A4E63}"+
     ".nsr p{margin:2px 0 0;color:#9b2c2c;font:600 14px/1.4 'Instrument Sans',system-ui,sans-serif}";
