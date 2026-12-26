@@ -158,7 +158,8 @@
 .lead-hook{font-size:1.12rem;margin:.2rem 0 .9rem}
 .actions-top{margin:0 0 .6rem;justify-content:flex-start}
 .about-model{margin:1rem 0}
-.about-model summary{cursor:pointer;color:var(--ink-soft,#6b6360);font-weight:600}
+.about-model h3:not(:first-child){margin-top:20px}
+.about-model p:last-child{margin-bottom:0}
 #sc-result .next-step{margin:22px 0}
 @media (max-width:600px){.badge{display:none}.page>h1{margin-bottom:.4rem}.actions-top .btn{width:100%}}
 .choose{border:0;margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--paper-deep)}
@@ -187,7 +188,7 @@
     <!-- intro -->
     <section class="card screen" id="sc-intro" aria-labelledby="h-intro">
       <h2 id="h-intro">Cum e relația ta <em>cu munca?</em></h2>
-      <p class="lead-hook">Un exercițiu de 5 minute care îți arată ce merge bine în munca ta acum și ce cere atenție.</p>
+      <p class="lead-hook">Un exercițiu de 5 minute care îți arată ce funcționează bine în munca ta acum și ce cere atenție.</p>
       <div class="actions actions-top"><button class="btn primary" type="button" data-go="needs" data-umami-event="tool-start" data-umami-event-tool="eu-si-munca-mea" data-umami-event-loc="top">Începe exercițiul →</button></div>
       <span class="pill-note">Fără cont. Nimic din ce completezi nu se salvează și nu se trimite nicăieri.</span>
       <div class="overview">
@@ -196,11 +197,14 @@
         <div class="ov"><b>3</b><span>Îți vezi harta și notezi ce observi</span></div>
       </div>
       <p>Nu există răspunsuri corecte sau greșite. Gândește-te la ultima lună și alege primul punctaj care îți vine în minte. Dacă nu lucrezi acum, gândește-te la ultimul loc de muncă.</p>
-      <details class="about-model"><summary>Despre exercițiu</summary>
-        <p>Petrecem mult timp la muncă, dar rareori ne oprim să ne întrebăm cum ne este acolo. Uneori îți place ce faci, dar te întorci acasă fără energie. Alteori ai colegi buni, dar munca nu ți se mai potrivește. Harta te ajută să vezi despre ce este vorba în cazul tău.</p>
+      <div class="open-q about-model">
+        <h3>De ce să faci exercițiul</h3>
+        <p>Petrecem mult timp la muncă, dar rareori ne oprim să ne întrebăm cum ne afectează sau cum ne simțim. Uneori îți place ce faci, dar te întorci acasă fără energie. Alteori ai colegi buni, dar munca nu ți se mai potrivește. Harta te ajută să vezi despre ce este vorba în cazul tău.</p>
+        <h3>Ce este și ce nu este</h3>
         <p>Cele șase zone sunt un punct de pornire pentru reflecție. Exercițiul nu este un test psihologic și nu îți spune dacă să rămâi sau să pleci. Tu hotărăști ce înseamnă fiecare punctaj.</p>
+        <h3>De unde pornesc întrebările</h3>
         <p>Întrebările de la final pornesc de la ideea de „job crafting”, propusă de cercetătoarele Amy Wrzesniewski și Jane Dutton: îți poți schimba relația cu munca prin ce faci, prin oamenii cu care lucrezi și prin felul în care îți privești munca.</p>
-      </details>
+      </div>
       <div class="actions"><button class="btn primary" type="button" data-go="needs" data-umami-event="tool-start" data-umami-event-tool="eu-si-munca-mea" data-umami-event-loc="bottom">Începe exercițiul →</button></div>
     </section>
 
@@ -333,7 +337,7 @@
     if(max-min<=1){
       h+=`<div><b>Ce arată harta</b><span>${max===min?`Toate zonele au același punctaj (${max}).`:`Punctajele sunt apropiate între ele (de la ${min} la ${max}).`} Merită să te întrebi dacă așa se simte cu adevărat sau dacă ai rămas aproape de mijloc pentru că e greu de ales.</span></div>`;
     } else {
-      h+=`<div><b>Ce merge cel mai bine</b><span>${fmt(sorted.slice(0,2))}</span></div>`;
+      h+=`<div><b>Ce funcționează cel mai bine</b><span>${fmt(sorted.slice(0,2))}</span></div>`;
       h+=`<div><b>Ce cere atenție</b><span>${fmt(sorted.slice(4).reverse())}</span></div>`;
     }
     PAIRS.forEach(([a,b,txt])=>{const d=Math.abs(scores[a]-scores[b]);
