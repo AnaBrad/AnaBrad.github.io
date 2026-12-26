@@ -170,6 +170,7 @@ ml('account', '2806317');
 @media (max-width:600px){.badge{display:none}.page>h1{margin-bottom:.4rem}.actions-top .btn{width:100%}}
 #sc-result .harta-email{margin:22px 0}
 .harta-email .ml-field-group[class*="ml-field-harta_"]{display:none !important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .harta-email-note{margin:8px 4px 0;font-size:13px;color:var(--ink-mute)}
 </style>
 </head>
@@ -249,6 +250,7 @@ ml('account', '2806317');
       </aside>
       <section class="harta-email" id="harta-email" aria-label="Harta pe email" data-nl-loc="harta-email">
         <div class="ml-embedded" data-form="K3ZWqY"></div>
+        <div class="hp" aria-hidden="true"><label>Lasă gol<input type="text" id="hpSite" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="harta-email-note">Folosesc adresa ta doar pentru ce ai bifat. Te poți dezabona oricând, dintr-un click.</p>
       </section>
       <label class="field-label" for="observe">Ce observi privind harta?</label>
@@ -353,8 +355,11 @@ ml('account', '2806317');
   }
   (function(){
     const box=document.getElementById("harta-email"); if(!box)return;
-    box.addEventListener("submit",()=>{fillHarta(); if(window.umami)umami.track("harta-email-submit");},true);
-    box.addEventListener("click",e=>{if(e.target.closest('button[type="submit"]'))fillHarta();},true);
+    // Filtru invizibil pentru roboți: câmp-capcană completat sau trimitere fără nicio acțiune reală a omului.
+    let human=false;["pointerdown","keydown","touchstart"].forEach(t=>document.addEventListener(t,e=>{if(e.isTrusted)human=true;},{capture:true,passive:true}));
+    const bot=e=>{if(document.getElementById("hpSite").value||!human){e.preventDefault();e.stopImmediatePropagation();return true;}return false;};
+    box.addEventListener("submit",e=>{if(bot(e))return;fillHarta(); if(window.umami)umami.track("harta-email-submit");},true);
+    box.addEventListener("click",e=>{if(e.target.closest('button[type="submit"]')&&!bot(e))fillHarta();},true);
     new MutationObserver(()=>fillHarta()).observe(box,{childList:true,subtree:true});
   })();
   const SCREENS={intro:0,needs:0,rate:1,result:2};
