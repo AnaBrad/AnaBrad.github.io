@@ -193,7 +193,7 @@
     <!-- intro -->
     <section class="card screen" id="sc-intro" aria-labelledby="h-intro">
       <h2 id="h-intro">Cum e relația ta <em>cu munca?</em></h2>
-      <p class="lead-hook">Un exercițiu de 5 minute care îți arată ce funcționează bine în munca ta acum și ce cere atenție.</p>
+      <p class="lead-hook">Un exercițiu de 5 minute care îți arată ce funcționează bine în munca ta acum și ce necesită atenție.</p>
       <div class="actions actions-top"><button class="btn primary" type="button" data-go="needs" data-umami-event="tool-start" data-umami-event-tool="eu-si-munca-mea" data-umami-event-loc="top">Începe exercițiul →</button></div>
       <span class="pill-note">Fără cont. Nimic din ce completezi nu se salvează și nu se trimite nicăieri.</span>
       <p class="sheet-line">Preferi pe hârtie? <a href="fise/eu-si-munca-mea-fisa.pdf" download data-umami-event="tool-sheet" data-umami-event-tool="eu-si-munca-mea" data-umami-event-loc="intro">Descarcă fișa de completat (PDF)</a></p>
@@ -352,7 +352,7 @@
       h+=`<div><b>Ce arată harta</b><span>${max===min?`Toate zonele au același punctaj (${max}).`:`Punctajele sunt apropiate între ele (de la ${min} la ${max}).`} Merită să te întrebi dacă așa se simte cu adevărat sau dacă ai rămas aproape de mijloc pentru că e greu de ales.</span></div>`;
     } else {
       h+=`<div><b>Ce funcționează cel mai bine</b><span>${fmt(sorted.slice(0,2))}</span></div>`;
-      h+=`<div><b>Ce cere atenție</b><span>${fmt(sorted.slice(4).reverse())}</span></div>`;
+      h+=`<div><b>Ce necesită atenție</b><span>${fmt(sorted.slice(4).reverse())}</span></div>`;
     }
     PAIRS.forEach(([a,b,txt])=>{const d=Math.abs(scores[a]-scores[b]);
       if(d>=4){const hi=scores[a]>scores[b]?byId(a):byId(b),lo=hi.id===a?byId(b):byId(a);
