@@ -118,6 +118,7 @@
   .next-step-title em{color:var(--accent);font-style:italic}
   .next-step-body{margin:0 0 16px;font-size:14.5px;color:var(--ink-soft)}
   .next-step-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .snapshot{font-style:italic;color:var(--ink-mute);margin:18px 0 0}
   .note{font-size:13px;color:var(--ink-mute);margin-top:22px;border-top:1px solid var(--paper-deep);padding-top:14px}
   .all-tools-link{text-align:center;margin:28px 0 0}
   footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--paper-deep);font-size:12px;color:var(--ink-mute);text-align:center}
@@ -260,6 +261,7 @@ ml('account', '2806317');
           <div class="save-row"><button class="btn" type="button" id="saveImg" data-umami-event="tool-save" data-umami-event-tool="eu-si-munca-mea">Salvează harta ca imagine</button></div></div>
         <div class="obs" id="obs" aria-live="polite"></div>
       </div>
+      <p class="snapshot">Harta arată cum vezi munca acum. Impresiile se schimbă în timp, așa că merită să refaci exercițiul peste două–trei luni și să compari.</p>
       <div class="open-q" id="focus" aria-live="polite"></div>
       <label class="field-label" for="observe">Ce răspuns îți vine acum?</label>
       <textarea id="observe" placeholder="Câteva cuvinte sunt de ajuns. Rămân doar pe ecranul tău."></textarea>
@@ -469,6 +471,7 @@ ml('account', '2806317');
       let lx=cx-(lg.reduce((n,l)=>n+g.measureText(l[1]).width+26,0)+44)/2;g.textAlign="left";
       lg.forEach(([col,t])=>{g.beginPath();g.arc(lx+8,cy+306,8,0,7);g.fillStyle=col;g.fill();g.fillStyle="#6E645D";g.fillText(t,lx+26,cy+313);lx+=26+g.measureText(t).width+44;});
       y=cy+345;
+      text("Harta arată cum vezi munca acum. Impresiile se schimbă în timp, așa că merită să refaci exercițiul peste două–trei luni și să compari.","italic 400 23px "+SANS,"#6E645D",34);y+=6;
       heading("Ce arată harta");
       document.querySelectorAll("#obs > div").forEach(d=>{const t=d.querySelector("span").textContent;g.font="400 25px "+SANS;need(30+36*Math.min(lines(t,W-2*M).length,8));
         text(d.querySelector("b").textContent.toUpperCase(),"600 19px "+SANS,"#906128",30);text(t.charAt(0).toUpperCase()+t.slice(1),"400 25px "+SANS,"#2E2A28",36);y+=14;});
@@ -481,7 +484,7 @@ ml('account', '2806317');
       document.querySelectorAll("#explore li").forEach(li=>{need(40);const y0=y;text(li.textContent.trim(),"400 25px "+SANS,"#2E2A28",36,M+28,W-2*M-28);g.beginPath();g.arc(M+8,y0+19,4.5,0,7);g.fillStyle="#B07E3F";g.fill();y+=8;});
       y+=20;need(120);text("Exercițiul este un punct de pornire pentru reflecție, nu un test psihologic. Coachingul nu înlocuiește evaluarea medicală sau psihoterapia.","400 20px "+SANS,"#6E645D",30);
       pages.forEach((c,i)=>{const q=c.getContext("2d");q.strokeStyle="#C89A5B";q.lineWidth=1.5;q.beginPath();q.moveTo(M,H-100);q.lineTo(W-M,H-100);q.stroke();
-        q.font="400 20px "+SANS;q.fillStyle="#6E645D";q.textAlign="left";q.fillText("Ana-Maria Brad · Coach certificat RCI · anamariabrad.ro",M,H-62);q.textAlign="right";q.fillText((i+1)+" / "+pages.length,W-M,H-62);});
+        q.font="400 20px "+SANS;q.fillStyle="#6E645D";q.textAlign="left";q.fillText("Ana-Maria Brad · Spațiu de coaching și claritate · anamariabrad.ro",M,H-62);q.textAlign="right";q.fillText((i+1)+" / "+pages.length,W-M,H-62);});
       const pdf=new window.jspdf.jsPDF("p","mm","a4");
       pdf.setProperties({title:"Eu și munca mea",author:"Ana-Maria Brad"});
       pages.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);});
